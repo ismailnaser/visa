@@ -1,0 +1,20 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | لوحة إدارة الدفع{% endblock %}
+
+{% block branding %}
+<div id="site-name">
+    <a href="{% url 'admin:index' %}">
+        <span class="admin-brand-icon">💳</span>
+        <span class="admin-brand-text">لوحة إدارة الدفع</span>
+    </a>
+</div>
+{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'payment/admin.css' %}">
+{% endblock %}
+
+{% block nav-global %}{% endblock %}

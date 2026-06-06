@@ -1,0 +1,32 @@
+{% extends 'payment/base.html' %}
+
+{% block title %}تم الدفع بنجاح{% endblock %}
+
+{% block content %}
+<div class="success-icon">✅</div>
+<h2 class="success-title">تم الدفع بنجاح</h2>
+<p class="success-msg">تمت معالجة عملية الدفع التجريبية بنجاح.</p>
+
+<div class="detail-box">
+    <div class="detail-row">
+        <span>رقم العملية</span>
+        <span>#{{ transaction.id }}</span>
+    </div>
+    <div class="detail-row">
+        <span>البطاقة</span>
+        <span>**** **** **** {{ transaction.card_number|slice:"-4:" }}</span>
+    </div>
+    <div class="detail-row">
+        <span>تاريخ الانتهاء</span>
+        <span>{{ transaction.expiry_date }}</span>
+    </div>
+    <div class="detail-row">
+        <span>الحالة</span>
+        <span>مكتمل ✓</span>
+    </div>
+</div>
+
+<a href="{% url 'index' %}" class="btn" style="display:block; text-align:center; text-decoration:none;">
+    عملية جديدة
+</a>
+{% endblock %}

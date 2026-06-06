@@ -1,0 +1,46 @@
+{% load i18n %}
+
+{% if app_list %}
+<div class="admin-side-nav">
+  {% for app in app_list %}
+    <section class="admin-side-nav-section app-{{ app.app_label }}{% if app.app_url in request.path|urlencode %} is-active-app{% endif %}">
+      <h3 class="admin-side-nav-title">
+        {% if app.app_label == 'payment' %}
+          <span class="admin-side-nav-icon">💳</span>
+        {% elif app.app_label == 'auth' %}
+          <span class="admin-side-nav-icon">👤</span>
+        {% else %}
+          <span class="admin-side-nav-icon">📁</span>
+        {% endif %}
+        {% if app.app_label == 'payment' %}العمليات{% elif app.app_label == 'auth' %}الحسابات{% else %}{{ app.name }}{% endif %}
+      </h3>
+      <ul class="admin-side-nav-list">
+        {% for model in app.models %}
+          {% if app.app_label != 'auth' or model.object_name == 'User' %}
+            {% with model_name=model.object_name|lower %}
+              <li class="admin-side-nav-item model-{{ model_name }}{% if model.admin_url in request.path|urlencode %} is-active{% endif %}">
+                {% if model.admin_url %}
+                  <a href="{{ model.admin_url }}"{% if model.admin_url in request.path|urlencode %} aria-current="page"{% endif %}>
+                    {% if app.app_label == 'payment' %}
+                      <span class="admin-side-nav-link-icon">📊</span>
+                    {% elif model.object_name == 'User' %}
+                      <span class="admin-side-nav-link-icon">🧑‍💼</span>
+                    {% else %}
+                      <span class="admin-side-nav-link-icon">•</span>
+                    {% endif %}
+                    <span class="admin-side-nav-link-text">{{ model.name }}</span>
+                  </a>
+                {% else %}
+                  <span class="admin-side-nav-link-text">{{ model.name }}</span>
+                {% endif %}
+              </li>
+            {% endwith %}
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </section>
+  {% endfor %}
+</div>
+{% else %}
+  <p>{% translate 'You don’t have permission to view or edit anything.' %}</p>
+{% endif %}

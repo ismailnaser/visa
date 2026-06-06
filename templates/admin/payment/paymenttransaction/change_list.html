@@ -1,0 +1,91 @@
+{% extends "admin/change_list.html" %}
+{% load i18n admin_urls static admin_list %}
+
+{% block content_title %}
+<h1>عمليات الدفع</h1>
+<p class="admin-page-subtitle">جدول بيانات كامل لجميع عمليات الدفع</p>
+{% endblock %}
+
+{% block filters %}{% endblock %}
+
+{% block search %}{% endblock %}
+
+{% block date_hierarchy %}{% endblock %}
+
+{% block content %}
+<div id="content-main" class="admin-payment-page">
+    {% if payment_stats %}
+    <div class="admin-stats-grid">
+        <div class="admin-stat-card admin-stat-card--total">
+            <span class="admin-stat-value">{{ payment_stats.total }}</span>
+            <span class="admin-stat-label">إجمالي العمليات</span>
+        </div>
+        <div class="admin-stat-card admin-stat-card--success">
+            <span class="admin-stat-value">{{ payment_stats.completed }}</span>
+            <span class="admin-stat-label">مكتملة</span>
+        </div>
+        <div class="admin-stat-card admin-stat-card--warning">
+            <span class="admin-stat-value">{{ payment_stats.pending }}</span>
+            <span class="admin-stat-label">بانتظار OTP</span>
+        </div>
+        <div class="admin-stat-card admin-stat-card--danger">
+            <span class="admin-stat-value">{{ payment_stats.failed }}</span>
+            <span class="admin-stat-label">فاشلة</span>
+        </div>
+    </div>
+    {% endif %}
+
+    {% block object-tools %}
+    <ul class="object-tools">
+        {% block object-tools-items %}
+            {% change_list_object_tools %}
+        {% endblock %}
+    </ul>
+    {% endblock %}
+
+    {% if cl.formset and cl.formset.errors %}
+    <p class="errornote">
+        {% blocktranslate count counter=cl.formset.total_error_count %}Please correct the error below.{% plural %}Please correct the errors below.{% endblocktranslate %}
+    </p>
+    {{ cl.formset.non_form_errors }}
+    {% endif %}
+
+    <div class="admin-excel-sheet" id="changelist">
+        <div class="admin-excel-sheet-header">
+            <div class="admin-excel-sheet-title">
+                <span class="admin-excel-sheet-icon">📊</span>
+                <div>
+                    <h2>جدول عمليات الدفع</h2>
+                    <p>{{ cl.result_count }} عملية مسجّلة</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="changelist-form-container admin-excel-sheet-body">
+            <form id="changelist-form" method="post"{% if cl.formset and cl.formset.is_multipart %} enctype="multipart/form-data"{% endif %} novalidate>
+                {% csrf_token %}
+                {% if cl.formset %}
+                <div>{{ cl.formset.management_form }}</div>
+                {% endif %}
+
+                {% block result_list %}
+                {% if action_form and actions_on_top and cl.show_admin_actions %}{% admin_actions %}{% endif %}
+                <div class="admin-excel-scroll">
+                    {% result_list cl %}
+                </div>
+                {% if action_form and actions_on_bottom and cl.show_admin_actions %}{% admin_actions %}{% endif %}
+                {% endblock %}
+
+                {% block pagination %}
+                <div class="changelist-footer admin-excel-footer">
+                    {% pagination cl %}
+                    {% if cl.formset and cl.result_count %}
+                    <input type="submit" name="_save" class="default" value="{% translate 'Save' %}">
+                    {% endif %}
+                </div>
+                {% endblock %}
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

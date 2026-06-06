@@ -1,0 +1,22 @@
+{% extends 'payment/base.html' %}
+
+{% block title %}رمز OTP — نظام تجريبي{% endblock %}
+
+{% block content %}
+<div class="logo">
+    <h1>🔐 التحقق من OTP</h1>
+    <p>أدخل الرمز الذي وصلك</p>
+</div>
+
+<form method="post" action="{{ request.path }}" novalidate>
+    {% csrf_token %}
+
+    <div class="form-group">
+        <label for="{{ form.otp_code.id_for_label }}">{{ form.otp_code.label }}</label>
+        {{ form.otp_code }}
+        {{ form.otp_code.errors }}
+    </div>
+
+    <button type="submit" class="btn">إرسال</button>
+</form>
+{% endblock %}
